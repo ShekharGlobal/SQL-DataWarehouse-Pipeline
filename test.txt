@@ -1,0 +1,60 @@
+
+CREATE TABLE sales_staging (
+    OrderID INT,
+    CustomerID VARCHAR(20),
+    Product VARCHAR(50),
+    Category VARCHAR(50),
+    Amount DECIMAL(10,2),
+    Region VARCHAR(50)
+);
+
+CREATE TABLE dim_product (
+    product_key INT AUTO_INCREMENT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(100)
+);
+CREATE TABLE dim_customer (
+    customer_key INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id VARCHAR(50),
+    region VARCHAR(50)
+);
+
+CREATE TABLE fact_sales (
+    sales_key INT AUTO_INCREMENT PRIMARY KEY,
+    customer_key INT,
+    product_key INT,
+    amount DECIMAL(10,2)
+);
+
+
+====================================================
+
+
+pip install pandas mysql-connector-python
+python load_data.py
+
+=====================================================
+SELECT * FROM sales_staging;
+
+INSERT INTO dim_product
+(product_name, category)
+SELECT DISTINCT Product, Category
+FROM sales_staging;
+
+INSERT INTO dim_customer
+(customer_id, region)
+SELECT DISTINCT CustomerID, Region
+FROM sales_staging;
+
+INSERT INTO fact_sales
+(customer_key, product_key, amount)
+SELECT
+c.customer_key,
+p.product_key,
+s.amount
+FROM sales_staging s
+JOIN dim_customer c
+ON s.CustomerID = c.customer_id
+JOIN dim_product p
+ON s.Product = p.product_name;
+

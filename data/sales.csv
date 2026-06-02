@@ -1,0 +1,7 @@
+OrderID,CustomerID,Product,Category,Amount,Region
+1001,C101,Laptop,Electronics,50000,North
+1002,C102,Mobile,Electronics,30000,South
+1003,C103,Shoes,Fashion,2500,East
+1004,C104,TShirt,Fashion,1200,West
+1005,C105,Laptop,Electronics,55000,North
+1006,C106,Shoes,Fashion,3000,South

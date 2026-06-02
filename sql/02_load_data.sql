@@ -1,0 +1,4 @@
+LOAD DATA INFILE 'sales.csv'
+INTO TABLE sales_staging
+FIELDS TERMINATED BY ','
+IGNORE 1 ROWS;
